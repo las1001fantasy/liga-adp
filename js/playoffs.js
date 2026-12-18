@@ -36,7 +36,11 @@
 
   function pintarCuadro(ctx, g) {
     return '<div class="cuadro">' + L.cuadro(ctx, g).map(function (r) {
+      var listos = r.partidos.some(function (p) { return p.a && p.b; });
+      var estado = r.jugada ? '<a href="jornada.html?s=' + r.semana + '">ver alineaciones</a>'
+        : listos ? "se juega esta semana" : "por decidir";
       return '<div class="ronda"><div class="eyebrow">' + esc(r.nombre) + " · semana " + r.semana + "</div>" +
+        '<div class="muted" style="font-size:12px;margin:-4px 0 4px">' + estado + "</div>" +
         r.partidos.map(function (p) {
           return '<div class="cruce">' + lado(p.a, p.ptsA, p.ganador && p.ganador === p.a) + lado(p.b, p.ptsB, p.ganador && p.ganador === p.b) + "</div>";
         }).join("") + "</div>";
@@ -48,7 +52,10 @@
     $("p-grupos").innerHTML = cfg.grupos.map(function (g) {
       var po = L.playoffs(ctx, g);
       var dentro = po.plazas.filter(function (p) { return p.fila; }).length;
-      return '<div class="panel stack"><div class="row" style="justify-content:space-between"><h3>' +
+      var campeon = L.campeon(ctx, g);
+      return (campeon ? '<div class="panel campeon"><div class="eyebrow">Campeón ' + new Date(cfg.fechaLimite).getFullYear() +
+        '</div><h2>🏆 ' + esc(campeon.equipo.equipo) + "</h2><p class=\"muted\" style=\"margin:0\">" + esc(campeon.equipo.telegram) + "</p></div>" : "") +
+        '<div class="panel stack"><div class="row" style="justify-content:space-between"><h3>' +
         (cfg.grupos.length > 1 ? esc(g) : "Clasificados") + '</h3><span class="chip ' + (dentro ? "ok" : "idle") + '">' +
         dentro + " / " + po.plazas.length + " plazas</span></div>" +
         '<div class="plazas">' + po.plazas.map(fila).join("") + "</div></div>" +

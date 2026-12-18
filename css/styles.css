@@ -287,3 +287,5 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
 .sugerencias .sug:hover, .sugerencias .sug.on { background: var(--surface-2); }
 .sugerencias .sug.vacio { color: var(--muted); cursor: default; }
 .picks .c-bye.fuera { color: var(--muted); font-family: var(--font-body); font-size: 12px; }
+.campeon { text-align: center; background: var(--ok-bg); border-color: var(--ok, var(--line)); }
+.campeon h2 { font-size: 28px; margin: 4px 0; }
