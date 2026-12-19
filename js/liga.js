@@ -200,12 +200,31 @@
     });
   }
 
+  // Ronda de playoffs que se juega en esa semana (o null si no es semana de playoffs).
+  function rondaDeSemana(cfg, semana) {
+    return cfg.playoffs.rondas.filter(function (r) { return r.semana === semana; })[0] || null;
+  }
+
+  // Equipos que juegan un cruce en esa semana de playoffs.
+  function equiposEnRonda(ctx, grupo, semana) {
+    var r = cuadro(ctx, grupo).filter(function (x) { return x.semana === semana; })[0], l = [];
+    if (r) r.partidos.forEach(function (p) { [p.a, p.b].forEach(function (x) { if (x) l.push(x.equipo); }); });
+    return l;
+  }
+
+  // Campeón: el ganador de la última ronda, si ya se ha jugado.
+  function campeon(ctx, grupo) {
+    var rondas = cuadro(ctx, grupo), ult = rondas[rondas.length - 1];
+    return ult && ult.jugada && ult.partidos[0] && ult.partidos[0].ganador || null;
+  }
+
   function fmt(n) { return (Math.round(n * 100) / 100).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
   global.Liga = {
     estadoServidor: estadoServidor, llamarServidor: llamarServidor, cargarInscritos: cargarInscritos, cargarManagers: cargarManagers,
     cargarEquipos: cargarEquipos, cargarPuntos: cargarPuntos, cargarTodo: cargarTodo,
     semanasJugadas: semanasJugadas, puntuarSemana: puntuarSemana, rankingSemana: rankingSemana,
-    clasificacion: clasificacion, playoffs: playoffs, cuadro: cuadro, equiposDe: equiposDe, fmt: fmt
+    clasificacion: clasificacion, playoffs: playoffs, cuadro: cuadro,
+    rondaDeSemana: rondaDeSemana, equiposEnRonda: equiposEnRonda, campeon: campeon, equiposDe: equiposDe, fmt: fmt
   };
 })(window);
